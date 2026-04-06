@@ -1,0 +1,1557 @@
+"""
+✅ PUNTO 1 – REGEX (10%)
+📌 Pregunta 1: Email válido
+
+Respuesta correcta:
+
+c) ^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$
+💡 Explicación:
+
+👉 SI EL PROFESOR ME PIDE VALIDAR EMAIL:
+
+^[\w-]+ → empieza con letras/números
+(\.[\w-]+)* → puede tener puntos (ej: nombre.apellido)
+@ → obligatorio
+([\w-]+\.)+ → dominio
+[a-zA-Z]{2,7} → extensión (.com, .net, etc)
+$ → fin
+
+✔ Es la más completa y correcta
+
+📌 Pregunta 2: Teléfono +57 300 1234567
+
+Respuesta correcta:
+
+b) ^\+\d{2} \d{3} \d{7}$
+💡 Explicación:
+
+👉 SI EL PROFESOR ME PIDE VALIDAR TELÉFONO:
+
+\+ → símbolo +
+\d{2} → país (57)
+espacio
+\d{3} → operador (300)
+espacio
+\d{7} → número
+"""
+
+"""
+✅ PUNTO 2 – RECURSIVIDAD + MEMORIZACIÓN (35%)
+🔴 Problema:
+
+La función recalcula muchas veces → ineficiente
+
+✅ SOLUCIÓN CON MEMO
+"""
+def contar_rutas(m, n, memo=None):
+    """
+    👉 SI EL PROFESOR ME PIDE MEMORIZACIÓN:
+
+    1. Uso diccionario
+    2. Guardo resultados
+    3. Evito recalcular
+    """
+
+    if memo is None:
+        memo = {}
+
+    # CASO BASE
+    if m == 0 or n == 0:
+        return 1
+
+    # SI YA LO CALCULÉ
+    if (m, n) in memo:
+        return memo[(m, n)]
+
+    # GUARDAR RESULTADO
+    memo[(m, n)] = contar_rutas(m-1, n, memo) + contar_rutas(m, n-1, memo)
+
+    return memo[(m, n)]
+
+
+print(contar_rutas(3,3))  # 20
+
+"""
+💡 IDEA CLAVE:
+👉 Si veo recursión que repite cálculos → MEMO
+👉 Clave: usar diccionario con (m,n)
+
+
+✅ PUNTO 3 – CONJUNTOS (35%)
+📌 Datos:
+
+"""
+plan_cine = {"Ana","Luis","Pedro","Sofía","Carlos","Lucía"}
+plan_series = {"Pedro","Sofía","Marta","Andrés","Lucía","Valentina"}
+"""
+🔹 a) Usuarios únicos
+"""
+plan_cine | plan_series
+"""
+🔹 b) Usuarios en ambos
+"""
+plan_cine & plan_series
+"""
+✔ Resultado:
+"""
+{"Pedro","Sofía","Lucía"}
+"""
+🔹 c) Solo Cine
+"""
+plan_cine - plan_series
+"""
+🔹 d) Solo uno (diferencia simétrica)
+"""
+plan_cine ^ plan_series
+"""
+🔹 e) Verificar pertenencia
+"""
+"Carlos" in plan_series
+"""
+🔹 f) Porcentaje premium
+"""
+ambos = plan_cine & plan_series
+total = plan_cine | plan_series
+
+porcentaje1 = len(ambos) / len(plan_cine) * 100
+porcentaje2 = len(ambos) / len(total) * 100
+
+print(porcentaje1, porcentaje2)
+"""
+💡 IDEA CLAVE:
+UNIÓN → |
+INTERSECCIÓN → &
+DIFERENCIA → -
+SIMÉTRICA → ^
+PERTENECE → in
+"""
+"""
+✅ PUNTO 4 – BIG O (20%)
+
+for i in range(n):
+    for j in range(i+1, n):
+
+💡 ANÁLISIS PASO A PASO
+
+👉 Primer ciclo:
+
+se ejecuta n veces
+
+👉 Segundo ciclo:
+
+no siempre n, sino:
+n-1, n-2, n-3...
+
+👉 Total:
+
+n + (n-1) + (n-2) + ... + 1
+
+👉 Eso es:
+
+≈ n² / 2
+✅ RESULTADO FINAL
+O(n²)
+🚨 CLAVE DE EXAMEN
+👉 Dos for anidados → casi siempre O(n²)
+
+👉 No importa que uno empiece en i+1
+   sigue siendo cuadrático
+🔥 SI TE LO PREGUNTAN COMPLETO EN EXAMEN
+
+Tú respondes así:
+
+El algoritmo tiene dos ciclos anidados.
+El externo se ejecuta n veces y el interno aproximadamente n veces.
+
+Por lo tanto, la complejidad es O(n²).
+⚡ BONUS (LO QUE EL PROFESOR QUIERE)
+
+👉 Si te pregunta:
+
+¿Se puede mejorar?
+
+Respondes:
+"""
+def encontrar_pares(lista, objetivo):
+    vistos = set()
+
+    for num in lista:
+        if objetivo - num in vistos:
+            print(num, objetivo - num)
+        vistos.add(num)
+"""
+✔ Complejidad:
+
+O(n)
+"""
+
+
+"""
+SEGUN LOS TEMAS QUE DIJO EL PROFESOR
+"""
+
+
+"""
+EXPRESIONES REGULARES
+═══════════════════════════════════════════════════════════════
+EJERCICIO 6: VALIDAR PLACA
+═══════════════════════════════════════════════════════════════
+
+Formato:
+ABC-123
+"""
+
+import re
+
+def validar_placa(p):
+    """
+    👉 FORMATO:
+
+    3 letras - 3 números
+    """
+
+    patron = r'^[A-Z]{3}-\d{3}$'
+    return re.match(patron, p) is not None
+
+
+print(validar_placa("ABC-123"))  # True
+print(validar_placa("AB-1234"))  # False
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 1: VALIDAR CORREO ELECTRÓNICO
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Validar si un correo tiene el formato:
+
+usuario@dominio.com
+
+Ejemplos válidos:
+- juan123@gmail.com
+- maria.lopez@empresa.co
+
+Ejemplos inválidos:
+- juan@gmail
+- @gmail.com
+"""
+import re
+
+def validar_email(email):
+    """
+    👉 SI EL PROFESOR ME PIDE VALIDAR EMAIL:
+
+    1. Usuario: letras, números, puntos
+    2. @ obligatorio
+    3. Dominio
+    4. Extensión (.com, .co, etc)
+    """
+
+    patron = r'^[\w\.-]+@[\w\.-]+\.\w+$'
+    return re.match(patron, email) is not None
+
+
+# PRUEBA
+print(validar_email("juan123@gmail.com"))  # True
+print(validar_email("juan@gmail"))         # False
+
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 2: VALIDAR TELÉFONO
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Validar teléfonos con formato:
+
++57 300 1234567
+
+Debe tener:
+- Código país
+- Espacios correctos
+"""
+
+import re
+
+def validar_telefono(num):
+    """
+    👉 SI EL PROFESOR ME PIDE VALIDAR TELÉFONO:
+
+    1. Empieza con +
+    2. Código país (2 dígitos)
+    3. Espacio
+    4. 3 dígitos
+    5. Espacio
+    6. 7 dígitos
+    """
+
+    patron = r'^\+\d{2} \d{3} \d{7}$'
+    return re.match(patron, num) is not None
+
+
+# PRUEBA
+print(validar_telefono("+57 300 1234567"))  # True
+print(validar_telefono("3001234567"))       # False
+
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 3: VALIDAR USERNAME
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Un username debe:
+
+- Tener entre 5 y 10 caracteres
+- Solo letras y números
+
+Ejemplos:
+✔ juan123
+❌ juan_123
+"""
+
+import re
+
+def validar_username(user):
+    """
+    👉 REGLAS:
+
+    1. Solo letras y números
+    2. Longitud entre 5 y 10
+    """
+
+    patron = r'^[a-zA-Z0-9]{5,10}$'
+    return re.match(patron, user) is not None
+
+
+print(validar_username("juan123"))   # True
+print(validar_username("juan_123"))  # False
+
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 4: VALIDAR CONTRASEÑA
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Una contraseña debe tener:
+
+- Mínimo 8 caracteres
+- Al menos 1 número
+- Al menos 1 letra
+"""
+
+import re
+
+def validar_password(pw):
+    """
+    👉 SI EL PROFESOR QUIERE SUBIR DIFICULTAD:
+
+    Uso lookaheads:
+    """
+
+    patron = r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$'
+    return re.match(patron, pw) is not None
+
+
+print(validar_password("abc12345"))  # True
+print(validar_password("abcdefg"))   # False
+
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 5: EXTRAER NÚMERO DE TEXTO
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Extraer la prioridad de un texto:
+
+"Tarea urgente [P3]"
+"""
+
+import re
+
+def extraer_prioridad(texto):
+    """
+    👉 SI EL PROFESOR PIDE EXTRAER:
+
+    1. Buscar patrón
+    2. Capturar con ()
+    3. Usar group(1)
+    """
+
+    match = re.search(r'\[P(\d)\]', texto)
+    return int(match.group(1)) if match else None
+
+
+print(extraer_prioridad("Tarea urgente [P3]"))  # 3
+
+
+
+"""
+👉 SI VES EMAIL → usa:
+^[\w\.-]+@[\w\.-]+\.\w+$
+
+👉 SI VES TELÉFONO → usa:
+^\+\d{2} \d{3} \d{7}$
+
+👉 SI VES LONGITUD → usa:
+{min,max}
+
+👉 SI VES EXTRAER → usa:
+re.search + group()
+
+👉 SI VES "al menos uno" → usa:
+(?=.*\d)  o (?=.*[A-Za-z])
+"""
+
+
+
+"""
+LISTA ENLAZADAS Y RECURSIVIDAD
+"""
+
+"""
+
+
+═══════════════════════════════════════════════════════════════
+EJERCICIO 1: CONTAR ELEMENTOS MAYORES A UN VALOR (RECURSIVO)
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Implementa una lista enlazada que almacene números enteros.
+
+Se pide:
+1. Insertar elementos al final
+2. Crear una función RECURSIVA que cuente cuántos números son mayores a un valor dado
+
+Ejemplo:
+Lista: 5 → 10 → 3 → 20 → 7
+Valor: 6
+Resultado: 3 (10, 20, 7)
+"""
+
+class Nodo:
+    def __init__(self, dato):
+        self.dato = dato
+        self.sig = None
+
+
+class Lista:
+    def __init__(self):
+        self.cabeza = None
+
+    def agregar(self, dato):
+        nuevo = Nodo(dato)
+
+        if self.cabeza is None:
+            self.cabeza = nuevo
+            return
+
+        actual = self.cabeza
+        while actual.sig:
+            actual = actual.sig
+
+        actual.sig = nuevo
+
+    # 🔥 FUNCIÓN RECURSIVA
+    def contar_mayores(self, valor):
+        """
+        👉 SI EL PROFESOR ME PIDE CONTAR RECURSIVO:
+
+        1. Creo función auxiliar recursiva
+        2. Caso base: nodo == None
+        3. Evaluo condición
+        4. Sumo + llamada recursiva
+        """
+        return self._contar_rec(self.cabeza, valor)
+
+    def _contar_rec(self, nodo, valor):
+        if nodo is None:
+            return 0
+
+        contar = 1 if nodo.dato > valor else 0
+
+        return contar + self._contar_rec(nodo.sig, valor)
+
+
+# PRUEBA
+l = Lista()
+for x in [5, 10, 3, 20, 7]:
+    l.agregar(x)
+
+print("Mayores:", l.contar_mayores(6))
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 2: BUSCAR ELEMENTO (RECURSIVO)
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Implementa una función recursiva que determine si un elemento
+existe en la lista enlazada.
+
+Debe retornar True o False.
+"""
+
+class Nodo:
+    def __init__(self, dato):
+        self.dato = dato
+        self.sig = None
+
+
+class Lista:
+    def __init__(self):
+        self.cabeza = None
+
+    def agregar(self, dato):
+        nuevo = Nodo(dato)
+        nuevo.sig = self.cabeza
+        self.cabeza = nuevo
+
+    def buscar(self, valor):
+        """
+        👉 SI EL PROFESOR ME PIDE BUSCAR RECURSIVO:
+
+        1. Caso base: nodo == None → False
+        2. Si encuentro → True
+        3. Si no → sigo buscando
+        """
+        return self._buscar_rec(self.cabeza, valor)
+
+    def _buscar_rec(self, nodo, valor):
+        if nodo is None:
+            return False
+
+        if nodo.dato == valor:
+            return True
+
+        return self._buscar_rec(nodo.sig, valor)
+
+
+# PRUEBA
+l = Lista()
+for x in [1, 2, 3, 4]:
+    l.agregar(x)
+
+print("¿Existe 3?:", l.buscar(3))
+print("¿Existe 10?:", l.buscar(10))
+
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 3: SUMAR ELEMENTOS (RECURSIVO)
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Implementa una función recursiva que retorne la suma total
+de todos los elementos de la lista enlazada.
+
+Ejemplo:
+Lista: 2 → 4 → 6 → 8
+Resultado: 20
+"""
+
+class Nodo:
+    def __init__(self, dato):
+        self.dato = dato
+        self.sig = None
+
+
+class Lista:
+    def __init__(self):
+        self.cabeza = None
+
+    def agregar(self, dato):
+        nuevo = Nodo(dato)
+        nuevo.sig = self.cabeza
+        self.cabeza = nuevo
+
+    def suma_total(self):
+        """
+        👉 SI EL PROFESOR ME PIDE SUMAR RECURSIVO:
+
+        1. Caso base: nodo == None → 0
+        2. Retorno dato + recursión
+        """
+        return self._suma_rec(self.cabeza)
+
+    def _suma_rec(self, nodo):
+        if nodo is None:
+            return 0
+
+        return nodo.dato + self._suma_rec(nodo.sig)
+
+
+# PRUEBA
+l = Lista()
+for x in [2, 4, 6, 8]:
+    l.agregar(x)
+
+print("Suma total:", l.suma_total())
+
+
+"""
+🎯 IDEAS CLAVE PARA EL PARCIAL (MUY IMPORTANTE)
+
+👉 SI TE SALE UN EJERCICIO DE LISTAS + RECURSIVIDAD:
+
+🧩 PATRÓN QUE SIEMPRE USAS
+1. Crear función pública
+2. Crear función privada recursiva
+3. CASO BASE → nodo == None
+4. CASO LÓGICO → condición
+5. LLAMADA RECURSIVA → nodo.sig
+🧠 FORMAS TÍPICAS QUE PONEN EN PARCIALES
+
+Te pueden pedir:
+
+✅ Contar (condición)
+✅ Buscar (True/False)
+✅ Sumar
+✅ Eliminar (recursivo 🔥 MUY COMÚN)
+✅ Insertar ordenado recursivo 🔥
+✅ Filtrar elementos
+🚨 TIP DE ORO (PARA EL EXAMEN)
+
+Si te bloqueas, escribe esto primero:
+
+if nodo is None:
+    return ...
+
+👉 Ese es el 50% del ejercicio resuelto.
+"""
+
+
+
+
+"""
+CONJUNTOS 
+
+═══════════════════════════════════════════════════════════════
+EJERCICIO 1: DIFERENCIA SIMÉTRICA (A △ B)
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Implementar una estructura de conjunto usando listas enlazadas.
+
+Se pide:
+1. Insertar elementos sin duplicados
+2. Implementar la operación diferencia simétrica
+
+(A △ B) = (A - B) ∪ (B - A)
+
+Ejemplo:
+A = {1, 2, 3}
+B = {3, 4, 5}
+
+Resultado: {1, 2, 4, 5}
+"""
+
+
+# ═══════════════════════════════════════════════════════════════
+# NODO
+# ═══════════════════════════════════════════════════════════════
+
+class Nodo:
+    def __init__(self, dato):
+        self.dato = dato
+        self.sig = None
+
+
+# ═══════════════════════════════════════════════════════════════
+# CONJUNTO
+# ═══════════════════════════════════════════════════════════════
+
+class Conjunto:
+    def __init__(self):
+        self.cabeza = None
+
+    def contiene(self, dato):
+        """
+        👉 RECORRER LISTA Y BUSCAR
+        """
+        actual = self.cabeza
+        while actual:
+            if actual.dato == dato:
+                return True
+            actual = actual.sig
+        return False
+
+    def agregar(self, dato):
+        """
+        👉 SI EL PROFESOR ME PIDE CONJUNTO:
+
+        1. Verificar si ya existe
+        2. Si NO → insertar
+        """
+        if not self.contiene(dato):
+            nuevo = Nodo(dato)
+            nuevo.sig = self.cabeza
+            self.cabeza = nuevo
+
+    def diferencia(self, otro):
+        """
+        👉 A - B
+        """
+        res = Conjunto()
+        actual = self.cabeza
+
+        while actual:
+            if not otro.contiene(actual.dato):
+                res.agregar(actual.dato)
+            actual = actual.sig
+
+        return res
+
+    def union(self, otro):
+        """
+        👉 A ∪ B
+        """
+        res = Conjunto()
+
+        actual = self.cabeza
+        while actual:
+            res.agregar(actual.dato)
+            actual = actual.sig
+
+        actual = otro.cabeza
+        while actual:
+            res.agregar(actual.dato)
+            actual = actual.sig
+
+        return res
+
+    def diferencia_simetrica(self, otro):
+        """
+        👉 SI EL PROFESOR ME PIDE:
+
+        (A - B) ∪ (B - A)
+        """
+        return self.diferencia(otro).union(otro.diferencia(self))
+
+    def mostrar(self):
+        lista = []
+        actual = self.cabeza
+        while actual:
+            lista.append(actual.dato)
+            actual = actual.sig
+        return lista
+
+
+# ═══════════════════════════════════════════════════════════════
+# PRUEBA
+# ═══════════════════════════════════════════════════════════════
+
+if __name__ == "__main__":
+    A = Conjunto()
+    B = Conjunto()
+
+    for x in [1, 2, 3]:
+        A.agregar(x)
+
+    for x in [3, 4, 5]:
+        B.agregar(x)
+
+    print("Resultado:", A.diferencia_simetrica(B).mostrar())
+
+
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 2: CONJUNTOS DISJUNTOS
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Implementar una función que determine si dos conjuntos
+son DISJUNTOS.
+
+Dos conjuntos son disjuntos si NO tienen elementos en común.
+
+Ejemplo:
+A = {1,2,3}
+B = {4,5,6}
+
+Resultado: True
+"""
+
+
+class Nodo:
+    def __init__(self, dato):
+        self.dato = dato
+        self.sig = None
+
+
+class Conjunto:
+    def __init__(self):
+        self.cabeza = None
+
+    def contiene(self, dato):
+        actual = self.cabeza
+        while actual:
+            if actual.dato == dato:
+                return True
+            actual = actual.sig
+        return False
+
+    def agregar(self, dato):
+        if not self.contiene(dato):
+            nuevo = Nodo(dato)
+            nuevo.sig = self.cabeza
+            self.cabeza = nuevo
+
+    def son_disjuntos(self, otro):
+        """
+        👉 SI EL PROFESOR ME PIDE:
+
+        1. Recorrer A
+        2. Si alguno está en B → False
+        3. Si ninguno coincide → True
+        """
+        actual = self.cabeza
+
+        while actual:
+            if otro.contiene(actual.dato):
+                return False
+            actual = actual.sig
+
+        return True
+
+    def mostrar(self):
+        lista = []
+        actual = self.cabeza
+        while actual:
+            lista.append(actual.dato)
+            actual = actual.sig
+        return lista
+
+
+# ═══════════════════════════════════════════════════════════════
+# PRUEBA
+# ═══════════════════════════════════════════════════════════════
+
+if __name__ == "__main__":
+    A = Conjunto()
+    B = Conjunto()
+
+    for x in [1, 2, 3]:
+        A.agregar(x)
+
+    for x in [4, 5, 6]:
+        B.agregar(x)
+
+    print("¿Son disjuntos?:", A.son_disjuntos(B))
+
+
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 3: CONTAR ELEMENTOS EN COMÚN
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Implementar una función que cuente cuántos elementos
+tienen en común dos conjuntos.
+
+Ejemplo:
+A = {1,2,3,4}
+B = {3,4,5,6}
+
+Resultado: 2
+"""
+
+
+class Nodo:
+    def __init__(self, dato):
+        self.dato = dato
+        self.sig = None
+
+
+class Conjunto:
+    def __init__(self):
+        self.cabeza = None
+
+    def contiene(self, dato):
+        actual = self.cabeza
+        while actual:
+            if actual.dato == dato:
+                return True
+            actual = actual.sig
+        return False
+
+    def agregar(self, dato):
+        if not self.contiene(dato):
+            nuevo = Nodo(dato)
+            nuevo.sig = self.cabeza
+            self.cabeza = nuevo
+
+    def contar_comunes(self, otro):
+        """
+        👉 SI EL PROFESOR ME PIDE:
+
+        1. Recorrer A
+        2. Si está en B → contador++
+        """
+        cont = 0
+        actual = self.cabeza
+
+        while actual:
+            if otro.contiene(actual.dato):
+                cont += 1
+            actual = actual.sig
+
+        return cont
+
+    def mostrar(self):
+        lista = []
+        actual = self.cabeza
+        while actual:
+            lista.append(actual.dato)
+            actual = actual.sig
+        return lista
+
+
+# ═══════════════════════════════════════════════════════════════
+# PRUEBA
+# ═══════════════════════════════════════════════════════════════
+
+if __name__ == "__main__":
+    A = Conjunto()
+    B = Conjunto()
+
+    for x in [1, 2, 3, 4]:
+        A.agregar(x)
+
+    for x in [3, 4, 5, 6]:
+        B.agregar(x)
+
+    print("Elementos en común:", A.contar_comunes(B))
+
+"""
+
+🎯 IDEAS CLAVE PARA EL PARCIAL (MUY IMPORTANTE)
+👉 SI TE PIDEN CONJUNTOS SIN set
+
+SIEMPRE haces esto:
+
+1. Clase Nodo
+2. Clase Conjunto
+3. Método contiene() 🔥 (OBLIGATORIO)
+4. Método agregar() (sin duplicados)
+🧠 TRADUCCIÓN MENTAL DEL PROFESOR
+Lo que dice el profe	Lo que haces tú
+Unión	recorrer ambos
+Intersección	verificar pertenece
+Diferencia	NOT pertenece
+Subconjunto	todos pertenecen
+Disjuntos	ninguno pertenece
+Simétrica	combinar operaciones
+🚨 TIP CLAVE
+
+Si no sabes qué hacer:
+
+👉 usa contiene()
+
+Ese método te resuelve casi TODO.
+"""
+
+
+
+"""
+MEMORIZACIÓN
+═══════════════════════════════════════════════════════════════
+EJERCICIO 1: ESCALERAS (MEMORIZACIÓN)
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Una persona puede subir una escalera de n pasos avanzando:
+- 1 paso
+- 2 pasos
+
+Se pide:
+Implementar una función que calcule cuántas formas diferentes
+hay de subir la escalera usando MEMORIZACIÓN.
+
+Ejemplo:
+n = 4
+Resultado: 5
+"""
+
+
+def formas_escalera(n, memo=None):
+    """
+    👉 SI EL PROFESOR ME PIDE MEMORIZACIÓN:
+
+    1. Uso diccionario (memo)
+    2. Guardo resultados ya calculados
+    3. Evito recalcular (optimización)
+
+    """
+
+    # Inicializar memo
+    if memo is None:
+        memo = {}
+
+    # CASO BASE
+    if n == 0 or n == 1:
+        return 1
+
+    # SI YA ESTÁ CALCULADO
+    if n in memo:
+        return memo[n]
+
+    # CÁLCULO RECURSIVO
+    memo[n] = formas_escalera(n - 1, memo) + formas_escalera(n - 2, memo)
+
+    return memo[n]
+
+
+# ═══════════════════════════════════════════════════════════════
+# PRUEBA
+# ═══════════════════════════════════════════════════════════════
+
+if __name__ == "__main__":
+    print("Formas de subir 5 escalones:", formas_escalera(5))
+
+
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 2: SUMA DE NÚMEROS (FIBONACCI CON MEMO)
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Implementar una función que calcule el número de Fibonacci
+usando MEMORIZACIÓN.
+
+Ejemplo:
+F(6) = 8
+"""
+
+
+def fibonacci(n, memo=None):
+    """
+    👉 SI EL PROFESOR ME PIDE FIBONACCI OPTIMIZADO:
+
+    1. Uso memo (diccionario)
+    2. Guardo resultados previos
+    3. Evito exponencial
+    """
+
+    if memo is None:
+        memo = {}
+
+    # CASOS BASE
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+
+    # SI YA EXISTE
+    if n in memo:
+        return memo[n]
+
+    # CÁLCULO
+    memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo)
+
+    return memo[n]
+
+
+# ═══════════════════════════════════════════════════════════════
+# PRUEBA
+# ═══════════════════════════════════════════════════════════════
+
+if __name__ == "__main__":
+    print("Fibonacci(6):", fibonacci(6))
+
+
+
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 3: FORMAS DE SUMAR N (1, 2, 3 PASOS)
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Calcular cuántas formas hay de sumar n usando:
+- 1
+- 2
+- 3
+
+Ejemplo:
+n = 4
+
+Formas:
+1+1+1+1
+1+1+2
+1+2+1
+2+1+1
+2+2
+1+3
+3+1
+
+Resultado: 7
+"""
+
+
+def formas_suma(n, memo=None):
+    """
+    👉 SI EL PROFESOR CAMBIA EL PROBLEMA:
+
+    NO IMPORTA EL CONTEXTO
+    ES LA MISMA LÓGICA:
+
+    f(n) = f(n-1) + f(n-2) + f(n-3)
+    """
+
+    if memo is None:
+        memo = {}
+
+    # CASOS BASE
+    if n == 0:
+        return 1
+    if n < 0:
+        return 0
+
+    # MEMO
+    if n in memo:
+        return memo[n]
+
+    # RECURRENCIA
+    memo[n] = (
+        formas_suma(n - 1, memo) +
+        formas_suma(n - 2, memo) +
+        formas_suma(n - 3, memo)
+    )
+
+    return memo[n]
+
+
+# ═══════════════════════════════════════════════════════════════
+# PRUEBA
+# ═══════════════════════════════════════════════════════════════
+
+if __name__ == "__main__":
+    print("Formas de sumar 4:", formas_suma(4))
+
+
+
+
+"""
+═══════════════════════════════════════════════════════════════
+EJERCICIO 4: MÍNIMO NÚMERO DE MONEDAS
+═══════════════════════════════════════════════════════════════
+
+ENUNCIADO:
+----------
+Dado un valor n y monedas [1, 3, 4],
+encontrar el mínimo número de monedas para formar n.
+
+Ejemplo:
+n = 6
+
+Solución: 2 (3+3 o 4+1+1 → mejor 2 monedas)
+"""
+
+
+def min_monedas(n, memo=None):
+    """
+    👉 ESTE ES NIVEL PARCIAL FUERTE 🔥
+
+    1. Probar todas las opciones
+    2. Elegir la mínima
+    3. Guardar en memo
+    """
+
+    if memo is None:
+        memo = {}
+
+    if n == 0:
+        return 0
+
+    if n < 0:
+        return float('inf')
+
+    if n in memo:
+        return memo[n]
+
+    opciones = [
+        min_monedas(n - 1, memo),
+        min_monedas(n - 3, memo),
+        min_monedas(n - 4, memo)
+    ]
+
+    memo[n] = 1 + min(opciones)
+
+    return memo[n]
+
+
+# ═══════════════════════════════════════════════════════════════
+# PRUEBA
+# ═══════════════════════════════════════════════════════════════
+
+if __name__ == "__main__":
+    print("Mínimo monedas para 6:", min_monedas(6))
+
+
+
+"""
+🎯 CLAVE PARA EL PARCIAL (ESTO ES ORO 🔥)
+
+👉 SI TE PIDEN MEMORIZACIÓN:
+
+1. Crear diccionario memo
+2. Definir caso base
+3. Revisar si ya existe en memo
+4. Guardar resultado
+5. Retornar
+🧠 TRADUCCIÓN DEL PROFESOR
+Si te dice	Tú haces
+“formas de…”	suma de recursiones
+“mínimo”	min()
+“máximo”	max()
+“cantidad de maneras”	suma
+“optimizar”	memo
+"""
+
+
+
+
+
+
+"""
+═══════════════════════════════════════════════════════════════════════
+PARCIAL COMPLETO - ALGORITMOS Y PROGRAMACIÓN 4
+SISTEMA: GESTIÓN DE TAREAS Y USUARIOS
+═══════════════════════════════════════════════════════════════════════
+
+TEMAS EVALUADOS:
+✔ Expresiones regulares
+✔ Listas enlazadas + recursividad
+✔ Conjuntos (sin usar set)
+✔ Memorización
+
+CONTEXTO:
+---------
+Se desea implementar un sistema donde:
+
+- Se registran usuarios con email válido
+- Cada usuario tiene tareas (lista enlazada)
+- Cada usuario tiene habilidades (conjunto sin duplicados)
+- Se analizan relaciones entre usuarios
+- Se optimizan cálculos con memorización
+"""
+# ═══════════════════════════════════════════════════════════════
+# IMPORTS
+# ═══════════════════════════════════════════════════════════════
+
+import re
+
+
+# ═══════════════════════════════════════════════════════════════
+# PUNTO 1: EXPRESIONES REGULARES
+# ═══════════════════════════════════════════════════════════════
+
+def validar_email(email):
+    """
+    👉 SI EL PROFESOR ME PIDE VALIDAR:
+
+    1. Defino patrón
+    2. Uso re.match
+    3. Retorno True o False
+    """
+    patron = r'^[\w\.-]+@[\w\.-]+\.\w+$'
+    return re.match(patron, email) is not None
+
+
+def extraer_prioridad(texto):
+    """
+    👉 SI ME PIDEN EXTRAER DATOS:
+
+    Ej: "Tarea importante [P3]"
+    """
+    match = re.search(r'\[P(\d)\]', texto)
+    return int(match.group(1)) if match else None
+
+
+# ═══════════════════════════════════════════════════════════════
+# PUNTO 2: LISTA ENLAZADA + RECURSIVIDAD
+# ═══════════════════════════════════════════════════════════════
+
+class NodoTarea:
+    def __init__(self, descripcion, prioridad):
+        self.descripcion = descripcion
+        self.prioridad = prioridad
+        self.completada = False
+        self.siguiente = None
+
+
+class ListaTareas:
+    def __init__(self):
+        self.cabeza = None
+
+    def agregar(self, descripcion, prioridad):
+        """
+        👉 INSERTAR ORDENADO RECURSIVO:
+
+        1. Crear nodo
+        2. Insertar según prioridad (mayor primero)
+        """
+        nuevo = NodoTarea(descripcion, prioridad)
+        self.cabeza = self._agregar_rec(self.cabeza, nuevo)
+
+    def _agregar_rec(self, actual, nuevo):
+        """
+        👉 CASO BASE:
+        - Lista vacía
+        - Mayor prioridad
+        """
+        if actual is None or nuevo.prioridad > actual.prioridad:
+            nuevo.siguiente = actual
+            return nuevo
+
+        actual.siguiente = self._agregar_rec(actual.siguiente, nuevo)
+        return actual
+
+    def contar_pendientes(self, prioridad):
+        """
+        👉 CONTAR RECURSIVO
+        """
+        return self._contar_rec(self.cabeza, prioridad)
+
+    def _contar_rec(self, nodo, prioridad):
+        if nodo is None:
+            return 0
+
+        contar = 1 if (not nodo.completada and nodo.prioridad == prioridad) else 0
+
+        return contar + self._contar_rec(nodo.siguiente, prioridad)
+
+    def limpiar_completadas(self):
+        """
+        👉 ELIMINAR RECURSIVO
+        """
+        self.cabeza = self._limpiar_rec(self.cabeza)
+
+    def _limpiar_rec(self, nodo):
+        if nodo is None:
+            return None
+
+        if nodo.completada:
+            return self._limpiar_rec(nodo.siguiente)
+
+        nodo.siguiente = self._limpiar_rec(nodo.siguiente)
+        return nodo
+
+
+# ═══════════════════════════════════════════════════════════════
+# PUNTO 3: CONJUNTOS (SIN set)
+# ═══════════════════════════════════════════════════════════════
+
+class NodoSet:
+    def __init__(self, dato):
+        self.dato = dato
+        self.siguiente = None
+
+
+class Conjunto:
+    def __init__(self):
+        self.cabeza = None
+
+    def pertenece(self, x):
+        actual = self.cabeza
+        while actual:
+            if actual.dato == x:
+                return True
+            actual = actual.siguiente
+        return False
+
+    def agregar(self, x):
+        """
+        👉 NO PERMITIR DUPLICADOS
+        """
+        if self.pertenece(x):
+            return
+
+        nuevo = NodoSet(x)
+        nuevo.siguiente = self.cabeza
+        self.cabeza = nuevo
+
+    def interseccion(self, otro):
+        res = Conjunto()
+        actual = self.cabeza
+
+        while actual:
+            if otro.pertenece(actual.dato):
+                res.agregar(actual.dato)
+            actual = actual.siguiente
+
+        return res
+
+    def diferencia(self, otro):
+        res = Conjunto()
+        actual = self.cabeza
+
+        while actual:
+            if not otro.pertenece(actual.dato):
+                res.agregar(actual.dato)
+            actual = actual.siguiente
+
+        return res
+
+    def mostrar(self):
+        lista = []
+        actual = self.cabeza
+        while actual:
+            lista.append(actual.dato)
+            actual = actual.siguiente
+        return lista
+
+
+# ═══════════════════════════════════════════════════════════════
+# PUNTO 4: MEMORIZACIÓN
+# ═══════════════════════════════════════════════════════════════
+
+def formas_trabajo(n, memo=None):
+    """
+    👉 PROBLEMA TIPO ESCALERA
+
+    Formas de completar n tareas:
+    - 1 tarea
+    - 2 tareas
+    """
+
+    if memo is None:
+        memo = {}
+
+    if n == 0 or n == 1:
+        return 1
+
+    if n in memo:
+        return memo[n]
+
+    memo[n] = formas_trabajo(n-1, memo) + formas_trabajo(n-2, memo)
+
+    return memo[n]
+
+
+# ═══════════════════════════════════════════════════════════════
+# PRUEBAS DEL SISTEMA
+# ═══════════════════════════════════════════════════════════════
+
+if __name__ == "__main__":
+
+    print("="*60)
+    print("PRUEBA DEL SISTEMA")
+    print("="*60)
+
+    # 🔹 REGEX
+    print("\nVALIDACIÓN EMAIL:")
+    print(validar_email("test@gmail.com"))
+
+    print("\nEXTRAER PRIORIDAD:")
+    print(extraer_prioridad("Tarea urgente [P3]"))
+
+    # 🔹 LISTA ENLAZADA
+    tareas = ListaTareas()
+    tareas.agregar("Estudiar", 3)
+    tareas.agregar("Dormir", 1)
+    tareas.agregar("Programar", 5)
+
+    print("\nTAREAS PRIORIDAD 3:")
+    print(tareas.contar_pendientes(3))
+
+    # 🔹 CONJUNTOS
+    A = Conjunto()
+    B = Conjunto()
+
+    for x in ["Python", "Java", "SQL"]:
+        A.agregar(x)
+
+    for x in ["SQL", "C++", "Python"]:
+        B.agregar(x)
+
+    print("\nINTERSECCIÓN:")
+    print(A.interseccion(B).mostrar())
+
+    print("\nDIFERENCIA:")
+    print(A.diferencia(B).mostrar())
+
+    # 🔹 MEMO
+    print("\nFORMAS DE TRABAJO (5):")
+    print(formas_trabajo(5))
+
+
+
+
+
+"""
+🎯 EXPLICACIÓN CLARA (PARA EL PARCIAL)
+🔥 ¿Qué hiciste aquí?
+1. REGEX
+Validar email
+Extraer información
+
+👉 Siempre: re.match o re.search
+
+2. LISTA ENLAZADA + RECURSIVIDAD
+Insertar ordenado
+Contar recursivo
+Eliminar recursivo
+
+👉 CLAVE:
+
+if nodo is None:
+    return ...
+3. CONJUNTOS
+Sin duplicados
+Intersección
+Diferencia
+
+👉 CLAVE:
+
+if otro.pertenece(x)
+4. MEMORIZACIÓN
+Evita repetir cálculos
+Usa diccionario
+
+👉 CLAVE:
+
+if n in memo:
+    return memo[n]
+🚀 ESTRATEGIA PARA EL EXAMEN
+
+Si te ponen algo así:
+
+👉 Divide mentalmente:
+
+Regex → validación o extracción
+Lista → nodos + recursión
+Conjunto → evitar duplicados
+Memo → optimizar
+"""
